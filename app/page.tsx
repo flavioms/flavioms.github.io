@@ -1,9 +1,9 @@
 import { Hero, About, Articles, Contact, Experience, Footer, Projects, Skills } from "./_components";
+import { itYears } from "./_lib/experience";
 
 export const metadata = {
   title: "Flavio Martins | Senior Frontend Engineer | React | Next.js | TypeScript",
-  description:
-    "Senior Frontend Engineer with 12+ years in IT, specialized in React, Next.js, TypeScript, GraphQL, AWS, performance optimization, SEO, and scalable web applications. Desenvolvedor Frontend Sênior — portfólio, experiência e cases.",
+  description: `Senior Frontend Engineer with ${itYears}+ years in IT, specialized in React, Next.js, TypeScript, GraphQL, AWS, performance optimization, SEO, and scalable web applications. Desenvolvedor Frontend Sênior — portfólio, experiência e cases.`,
   keywords: [
     "Frontend Engineer",
     "React Developer",

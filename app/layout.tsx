@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./_components/providers";
 import JsonLd from "./_components/json-ld";
+import { itYears } from "./_lib/experience";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,8 +23,7 @@ export const metadata: Metadata = {
     default: "Flavio Martins | Senior Frontend Engineer",
     template: "%s | Flavio Martins",
   },
-  description:
-    "Senior Frontend Engineer with 12+ years in IT, specialized in React, Next.js, TypeScript, GraphQL, AWS, web performance, and SEO. Desenvolvedor Frontend Sênior — React, Next.js, TypeScript.",
+  description: `Senior Frontend Engineer with ${itYears}+ years in IT, specialized in React, Next.js, TypeScript, GraphQL, AWS, web performance, and SEO. Desenvolvedor Frontend Sênior — React, Next.js, TypeScript.`,
   keywords: [
     "Flavio Martins",
     "Senior Frontend Engineer",

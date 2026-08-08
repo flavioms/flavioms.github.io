@@ -1,3 +1,5 @@
+import { itYears, frontendYears } from "./experience";
+
 export type Language = "en" | "pt";
 
 export interface ExperienceEntry {
@@ -38,7 +40,7 @@ const en = {
     tagline:
       "I build scalable, high-performance web applications using React, Next.js, and TypeScript, with a strong focus on SEO, performance optimization, and conversion.",
     subtext:
-      "12+ years in IT • 5+ years in frontend engineering • Experience with global platforms, design systems, and high-impact digital products.",
+      `${itYears}+ years in IT • ${frontendYears}+ years in frontend engineering • Experience with global platforms, design systems, and high-impact digital products.`,
     ctaLinkedin: "Connect on LinkedIn",
     ctaGithub: "View GitHub",
     scrollHint: "Scroll",
@@ -46,7 +48,7 @@ const en = {
   about: {
     heading: "About Me",
     paragraphs: [
-      "I'm a Senior Frontend Engineer with over 12 years of experience in technology and more than 5 years focused on modern frontend development. I specialize in building scalable and high-performance web applications using React, Next.js, and TypeScript.",
+      `I'm a Senior Frontend Engineer with over ${itYears} years of experience in technology and more than ${frontendYears} years focused on modern frontend development. I specialize in building scalable and high-performance web applications using React, Next.js, and TypeScript.`,
       "My work is centered around delivering real business impact through performance optimization, SEO strategies, and conversion-focused interfaces. I focus on creating fast, accessible (a11y), and reliable applications that provide excellent user experiences across devices.",
       "I have strong experience with frontend architecture, including design systems, component-driven development, micro-frontends, SSR/SSG strategies, and integration with APIs and analytics platforms.",
     ],
@@ -58,7 +60,7 @@ const en = {
   },
   experience: {
     heading: "Professional Experience",
-    intro: "12 years in IT, from ERP customization to senior frontend architecture at global platforms.",
+    intro: `${itYears} years in IT, from ERP customization to senior frontend architecture at global platforms.`,
     roles: [
       {
         company: "Wellhub (Gympass)",
@@ -222,7 +224,7 @@ const pt: typeof en = {
     tagline:
       "Construo aplicações web escaláveis e de alta performance usando React, Next.js e TypeScript, com forte foco em SEO, otimização de performance e conversão.",
     subtext:
-      "12+ anos em TI • 5+ anos em engenharia frontend • Experiência com plataformas globais, design systems e produtos digitais de alto impacto.",
+      `${itYears}+ anos em TI • ${frontendYears}+ anos em engenharia frontend • Experiência com plataformas globais, design systems e produtos digitais de alto impacto.`,
     ctaLinkedin: "Conectar no LinkedIn",
     ctaGithub: "Ver GitHub",
     scrollHint: "Rolar",
@@ -230,7 +232,7 @@ const pt: typeof en = {
   about: {
     heading: "Sobre Mim",
     paragraphs: [
-      "Sou Desenvolvedor Frontend Sênior com mais de 12 anos de experiência em tecnologia e mais de 5 anos focado em desenvolvimento frontend moderno. Especializado em construir aplicações web escaláveis e de alta performance usando React, Next.js e TypeScript.",
+      `Sou Desenvolvedor Frontend Sênior com mais de ${itYears} anos de experiência em tecnologia e mais de ${frontendYears} anos focado em desenvolvimento frontend moderno. Especializado em construir aplicações web escaláveis e de alta performance usando React, Next.js e TypeScript.`,
       "Meu trabalho é centrado em gerar impacto real de negócio através de otimização de performance, estratégias de SEO e interfaces focadas em conversão. Foco em criar aplicações rápidas, acessíveis (a11y) e confiáveis, com excelente experiência em qualquer dispositivo.",
       "Tenho forte experiência em arquitetura frontend, incluindo design systems, desenvolvimento orientado a componentes, micro-frontends, estratégias de SSR/SSG e integração com APIs e plataformas de analytics.",
     ],
@@ -242,7 +244,7 @@ const pt: typeof en = {
   },
   experience: {
     heading: "Experiência Profissional",
-    intro: "12 anos em TI, da customização de ERP à arquitetura frontend sênior em plataformas globais.",
+    intro: `${itYears} anos em TI, da customização de ERP à arquitetura frontend sênior em plataformas globais.`,
     roles: [
       {
         company: "Wellhub (Gympass)",
