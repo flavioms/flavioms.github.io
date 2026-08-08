@@ -1,43 +1,92 @@
-import React from 'react';
-import { Code2, Atom, Layers, Wind, Cloud, TestTube2, Gauge, Boxes } from "lucide-react";
+"use client";
 
-const skills = [
-  { name: "React", icon: Atom },
-  { name: "Next.js", icon: Layers },
-  { name: "TypeScript", icon: Code2 },
-  { name: "Tailwind", icon: Wind },
-  { name: "AWS", icon: Cloud },
-  { name: "Testing", icon: TestTube2 },
-  { name: "Performance", icon: Gauge },
-  { name: "Architecture", icon: Boxes },
+import React from "react";
+import {
+  Atom,
+  Layers,
+  Code2,
+  Server,
+  Share2,
+  Cloud,
+  Wind,
+  TestTube2,
+  Gauge,
+  Accessibility,
+  Boxes,
+  BarChart3,
+  LucideIcon,
+} from "lucide-react";
+import { useLanguage } from "../_hooks/use-language";
+import { useScrollReveal } from "../_hooks/use-scroll-reveal";
+import { useTilt } from "../_hooks/use-tilt";
+
+const icons: LucideIcon[] = [
+  Atom,
+  Layers,
+  Code2,
+  Server,
+  Share2,
+  Cloud,
+  Wind,
+  TestTube2,
+  Gauge,
+  Accessibility,
+  Boxes,
+  BarChart3,
 ];
 
-const Skills: React.FC = () => {
-  return <section className="py-20 px-6 bg-gray-900">
-    <div className="max-w-5xl mx-auto">
-      <h2 className="text-3xl font-semibold mb-8">Skills & Technologies</h2>
+const skillNames = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "GraphQL",
+  "AWS",
+  "Tailwind",
+  "Testing",
+  "Performance",
+  "Accessibility",
+  "Architecture",
+  "Analytics",
+];
 
-      <p className="text-gray-400 mb-6">
-        Strong expertise in modern frontend stack, performance
-        optimization, scalable architecture, and testing.
-      </p>
+function SkillCard({ name, Icon, index }: { name: string; Icon: LucideIcon; index: number }) {
+  const { ref, onMouseMove, onMouseLeave } = useTilt<HTMLDivElement>(8);
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {skills.map((skill) => {
-          const Icon = skill.icon;
-          return (
-            <div
-              key={skill.name}
-              className="bg-gray-800 p-6 rounded-xl flex flex-col items-center gap-3 hover:scale-105 transition"
-            >
-              <Icon className="w-8 h-8 text-white" />
-              <span className="text-sm">{skill.name}</span>
-            </div>
-          );
-        })}
-      </div>
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      data-cursor-hover
+      style={{ transformStyle: "preserve-3d" }}
+      className="skill-card animated-border flex flex-col items-center gap-3 rounded-xl bg-gray-800 p-6 will-change-transform"
+    >
+      <Icon className="animate-float h-8 w-8 text-white" style={{ animationDelay: `${index * 0.15}s` }} />
+      <span className="text-sm">{name}</span>
     </div>
-  </section>
+  );
 }
+
+const Skills: React.FC = () => {
+  const { t } = useLanguage();
+  const ref = useScrollReveal<HTMLElement>({ targets: ".skill-card" });
+
+  return (
+    <section id="skills" ref={ref} className="scroll-mt-24 bg-gray-900 px-6 py-24">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="mb-8 text-3xl font-semibold">{t.skills.heading}</h2>
+
+        <p className="mb-6 text-gray-400">{t.skills.intro}</p>
+
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+          {skillNames.map((name, index) => (
+            <SkillCard key={name} name={name} Icon={icons[index]} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default Skills;

@@ -1,34 +1,26 @@
-import React from 'react';
+"use client";
+
+import React from "react";
+import { useLanguage } from "../_hooks/use-language";
+import { useScrollReveal } from "../_hooks/use-scroll-reveal";
 
 const About: React.FC = () => {
-  return <section className="py-20 px-6 max-w-5xl mx-auto">
-    <h2 className="text-3xl font-semibold mb-6">About Me</h2>
+  const { t } = useLanguage();
+  const ref = useScrollReveal<HTMLElement>({ targets: ".about-reveal" });
 
-    <div className="space-y-4 text-gray-400 leading-relaxed">
-      <p>
-        I'm a Senior Frontend Engineer with over 12 years of experience in
-        technology and more than 5 years focused on modern frontend
-        development. I specialize in building scalable and
-        high-performance web applications using React, Next.js, and
-        TypeScript.
-      </p>
+  return (
+    <section id="about" ref={ref} className="scroll-mt-24 mx-auto max-w-5xl px-6 py-24">
+      <h2 className="about-reveal mb-6 text-3xl font-semibold">{t.about.heading}</h2>
 
-      <p>
-        My work is centered around delivering real business impact through
-        performance optimization, SEO strategies, and conversion-focused
-        interfaces. I focus on creating fast, accessible (a11y), and
-        reliable applications that provide excellent user experiences
-        across devices.
-      </p>
-
-      <p>
-        I have strong experience with frontend architecture, including
-        design systems, component-driven development, micro-frontends,
-        SSR/SSG strategies, and integration with APIs and analytics
-        platforms.
-      </p>
-    </div>
-  </section>
-}
+      <div className="space-y-4 leading-relaxed text-gray-400">
+        {t.about.paragraphs.map((paragraph, index) => (
+          <p key={index} className="about-reveal">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </section>
+  );
+};
 
 export default About;

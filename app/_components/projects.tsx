@@ -1,85 +1,64 @@
-import React from 'react';
+"use client";
+
+import React from "react";
+import { TrendingUp, Palette, Gauge, Boxes, ArrowUpRight, LucideIcon } from "lucide-react";
+import { useLanguage } from "../_hooks/use-language";
+import { useScrollReveal } from "../_hooks/use-scroll-reveal";
+import { useTilt } from "../_hooks/use-tilt";
+import { ProjectEntry } from "../_lib/translations";
+
+const icons: LucideIcon[] = [TrendingUp, Palette, Gauge, Boxes];
+
+function ProjectCard({ project, Icon }: { project: ProjectEntry; Icon: LucideIcon }) {
+  const { ref, onMouseMove, onMouseLeave } = useTilt<HTMLDivElement>(6);
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      data-cursor-hover
+      style={{ transformStyle: "preserve-3d" }}
+      className="project-card animated-border group relative overflow-hidden rounded-xl bg-gray-800 p-6 will-change-transform"
+    >
+      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-brand/20 opacity-0 blur-2xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100" />
+
+      <div className="mb-4 flex items-center justify-between">
+        <Icon className="h-7 w-7 text-brand-2" />
+        <ArrowUpRight className="h-5 w-5 -translate-x-1 translate-y-1 text-gray-500 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-white group-hover:opacity-100" />
+      </div>
+
+      <h3 className="mb-2 text-xl font-bold">{project.title}</h3>
+      <p className="mb-4 text-sm text-gray-400">{project.description}</p>
+
+      <ul className="space-y-1 text-sm text-gray-400">
+        {project.bullets.map((bullet) => (
+          <li key={bullet}>• {bullet}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 const Projects: React.FC = () => {
-  return <section className="py-20 px-6 bg-gray-900">
-    <div className="max-w-6xl mx-auto">
-      <h2 className="text-3xl font-semibold mb-8">Projects & Case Studies</h2>
+  const { t } = useLanguage();
+  const ref = useScrollReveal<HTMLElement>({ targets: ".project-card" });
 
-      <p className="text-gray-400 mb-10 max-w-3xl">
-        A selection of projects demonstrating expertise in frontend architecture,
-        performance optimization, SEO strategies, and measurable business impact.
-      </p>
+  return (
+    <section id="projects" ref={ref} className="scroll-mt-24 bg-gray-900 px-6 py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="mb-8 text-3xl font-semibold">{t.projects.heading}</h2>
 
-      <div className="grid md:grid-cols-2 gap-8">
+        <p className="mb-10 max-w-3xl text-gray-400">{t.projects.intro}</p>
 
-        {/* Project 1 */}
-        <div className="bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
-          <h3 className="text-xl font-bold mb-2">Lead Qualification Funnel</h3>
-          <p className="text-sm text-gray-400 mb-4">
-            High-performance acquisition funnel built with Next.js using SSR and SSG strategies,
-            focused on SEO, conversion optimization, and analytics tracking.
-          </p>
-
-          <ul className="text-sm text-gray-400 space-y-1">
-            <li>• +35% increase in conversion rate</li>
-            <li>• Integrated with analytics (Segment, Amplitude)</li>
-            <li>• A/B testing with measurable impact</li>
-            <li>• Optimized Core Web Vitals</li>
-          </ul>
+        <div className="grid gap-8 md:grid-cols-2">
+          {t.projects.items.map((project, index) => (
+            <ProjectCard key={project.title} project={project} Icon={icons[index] ?? Boxes} />
+          ))}
         </div>
-
-        {/* Project 2 */}
-        <div className="bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
-          <h3 className="text-xl font-bold mb-2">Scalable Design System</h3>
-          <p className="text-sm text-gray-400 mb-4">
-            Component-driven design system used across multiple products,
-            enabling faster development, consistency, and scalability.
-          </p>
-
-          <ul className="text-sm text-gray-400 space-y-1">
-            <li>• Reusable UI components</li>
-            <li>• Integrated with Tailwind and CSS-in-JS</li>
-            <li>• Reduced development time across teams</li>
-            <li>• Improved UI consistency</li>
-          </ul>
-        </div>
-
-        {/* Project 3 */}
-        <div className="bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
-          <h3 className="text-xl font-bold mb-2">Frontend Performance Optimization</h3>
-          <p className="text-sm text-gray-400 mb-4">
-            Performance-focused improvements in large-scale applications,
-            targeting loading time, rendering efficiency, and SEO ranking.
-          </p>
-
-          <ul className="text-sm text-gray-400 space-y-1">
-            <li>• Reduced page load time significantly</li>
-            <li>• Improved Lighthouse scores</li>
-            <li>• Optimized bundle size and code splitting</li>
-            <li>• Enhanced user experience and retention</li>
-          </ul>
-        </div>
-
-        {/* Project 4 */}
-        <div className="bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
-          <h3 className="text-xl font-bold mb-2">Micro-Frontend Architecture</h3>
-          <p className="text-sm text-gray-400 mb-4">
-            Implementation of scalable micro-frontend architecture in enterprise
-            environments, improving modularity and team autonomy.
-          </p>
-
-          <ul className="text-sm text-gray-400 space-y-1">
-            <li>• Independent deployable modules</li>
-            <li>• Improved scalability and maintainability</li>
-            <li>• Better team collaboration</li>
-            <li>• Reduced coupling between systems</li>
-          </ul>
-        </div>
-
       </div>
-    </div>
-  </section>
-
-}
+    </section>
+  );
+};
 
 export default Projects;
